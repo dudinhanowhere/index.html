@@ -65,6 +65,7 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
 .treinohead h2{font-size:28px;line-height:1}
 .treinohead h2 em{font-style:normal;color:var(--ac)}
 .treinohead p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.edit-banner{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--ac);background:rgba(59,130,246,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
 .prog{height:14px;border-radius:99px;background:#1a1d24;border:1px solid var(--line);overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;transition:width .35s ease;
   background-image:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 8px,transparent 8px 16px)}
@@ -115,13 +116,21 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
 .plate input::placeholder{color:#5b6070}
 .plate small{position:absolute;left:0;right:0;top:57%;text-align:center;font:600 10px var(--cond);letter-spacing:.12em;color:var(--mut)}
 
+/* ---------- Barra de edição no cartão ---------- */
+.edit-bar{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.edit-bar .mini{flex:1;justify-content:center;min-height:42px}
+.edit-bar .mini.icon{flex:0 0 44px;padding:0}
+.edit-bar .mini.del{border-color:#5a2a2a;color:#ff8f8f}
+.add-ex-btn{width:100%;margin-top:14px;min-height:52px;border-radius:16px;border:2px dashed var(--ac);background:rgba(59,130,246,.08);color:var(--tx);font:700 16px var(--cond);letter-spacing:.05em;text-transform:uppercase}
+
 /* ---------- Rodapé / ações ---------- */
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:22px 0 6px;padding:14px;border:1px dashed var(--line);border-radius:16px}
-.actions .grp{display:flex;align-items:center;gap:8px}
+.actions .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .actions .lbl{font:600 12px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .actions output{font:700 20px var(--cond);min-width:52px;text-align:center}
 .btn{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#1b1e26;font:600 14px var(--sans)}
 .btn:active{background:#262a35}
+.btn.primary{background:var(--ac);border-color:var(--ac);color:var(--ink)}
 .btn.danger{border-color:#5a2a2a;color:#ff8f8f}
 .note{color:var(--mut);font-size:12.5px;margin:10px 2px 0}
 
@@ -141,7 +150,7 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;
   background:#fff;color:#111;padding:12px 18px;border-radius:99px;font:700 15px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center}
 
-/* ---------- Tela cheia (.full) ---------- */
+/* ---------- Tela cheia (.full) & Modal Edição ---------- */
 .full{position:fixed;inset:0;z-index:100;background:#08090b;display:flex;flex-direction:column}
 .full-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:3px solid var(--ac)}
 .full-top h2{font-size:22px;line-height:1.1}
@@ -153,6 +162,20 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
 .full-actions{display:flex;gap:8px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
 .full-actions .mini,.full-actions button{flex:1 1 30%;justify-content:center;min-height:52px;font-size:14px}
 .full-actions #fPause{background:var(--ac);border-color:var(--ac);color:var(--ink)}
+
+.modal-bg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.82);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.modal-bg{align-items:center;padding:16px}}
+.modal{width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;background:#14161c;border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.modal{border-radius:20px;padding:20px}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h3{font-size:22px}
+.field{margin-bottom:12px}
+.field label{display:block;font:600 12px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#1b1e26;color:var(--tx);font:15px var(--sans)}
+.field textarea{min-height:74px;resize:vertical}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-btns{display:flex;gap:8px;margin-top:16px}
+.modal-btns button{flex:1;min-height:48px}
 </style>
 </head>
 <body>
@@ -175,11 +198,17 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
 <main class="wrap">
   <div class="treinohead">
     <div><h2 id="tNome"></h2><p id="tDesc"></p></div>
+    <button class="btn" id="editToggleTop">✎ Editar</button>
+  </div>
+  <div class="edit-banner" id="editBanner" hidden>
+    <span>Modo de edição ativo: altere, reordene ou adicione exercícios.</span>
+    <button class="mini" id="editDoneTop">Concluir</button>
   </div>
   <div class="prog"><i id="progFill"></i></div>
   <div class="progtxt"><span id="progTxt">0/0 séries</span><span id="progPct">0%</span></div>
 
   <section class="list" id="list"></section>
+  <button class="add-ex-btn" id="addExBtn" hidden>+ Adicionar exercício neste treino</button>
 
   <section class="actions">
     <div class="grp">
@@ -188,9 +217,13 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
       <output id="rdVal">60s</output>
       <button class="step" id="rdPlus" aria-label="mais 15 segundos">+</button>
     </div>
-    <button class="btn danger" id="resetBtn">Zerar séries deste treino</button>
+    <div class="grp">
+      <button class="btn" id="editToggleBtn">✎ Editar treinos</button>
+      <button class="btn danger" id="resetBtn">Zerar séries</button>
+      <button class="btn danger" id="restoreDefaultBtn" hidden>Restaurar padrão</button>
+    </div>
   </section>
-  <p class="note">Toque no vídeo para abrir em tela cheia. As cargas ficam salvas neste aparelho (localStorage).</p>
+  <p class="note">Toque no vídeo para abrir em tela cheia. As cargas e edições ficam salvas neste aparelho (localStorage).</p>
 </main>
 
 <!-- Cronômetro de descanso -->
@@ -221,69 +254,95 @@ header.top{padding:calc(14px + env(safe-area-inset-top)) 0 10px}
   </div>
 </div>
 
+<!-- Modal editar / adicionar exercício -->
+<div class="modal-bg" id="editModal" hidden>
+  <form class="modal" id="editForm">
+    <div class="modal-head">
+      <h3 id="modalTitle">Editar exercício</h3>
+      <button type="button" class="mini" id="modalClose">✕</button>
+    </div>
+    <div class="field">
+      <label for="edNome">Nome do exercício</label>
+      <input id="edNome" required placeholder="Ex.: Leg Press 45°">
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="edMusculo">Grupo muscular</label>
+        <input id="edMusculo" required placeholder="Ex.: Quadríceps">
+      </div>
+      <div class="field">
+        <label for="edTipo">Tipo</label>
+        <select id="edTipo">
+          <option value="forca">Musculação (séries × reps)</option>
+          <option value="cardio">Cardio (tempo em min)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="edSeries">Séries</label>
+        <input id="edSeries" type="number" min="1" max="12" required value="3">
+      </div>
+      <div class="field">
+        <label for="edReps">Repetições / Tempo</label>
+        <input id="edReps" required placeholder="Ex.: 10 ou 10-12 ou 15 min">
+      </div>
+    </div>
+    <div class="field-grid">
+      <div class="field">
+        <label for="edKg">Carga padrão (kg)</label>
+        <input id="edKg" inputmode="decimal" placeholder="Opcional">
+      </div>
+      <div class="field">
+        <label for="edVideo">Link YouTube ou .mp4</label>
+        <input id="edVideo" placeholder="Opcional">
+      </div>
+    </div>
+    <div class="field">
+      <label for="edCue">Dica de execução</label>
+      <textarea id="edCue" placeholder="Postura, amplitude, respiração..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button type="button" class="btn" id="modalCancel">Cancelar</button>
+      <button type="submit" class="btn primary">Salvar exercício</button>
+    </div>
+  </form>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
-/* =====================================================================
-   1) VÍDEOS DOS EXERCÍCIOS  ←←←  É AQUI QUE VOCÊ COLA OS LINKS
-   ---------------------------------------------------------------------
-   Cada exercício aponta para uma chave abaixo (campo "v" em TREINOS).
-   Para cada chave você pode preencher UM dos dois campos:
-
-     yt  : ID do vídeo do YouTube (os 11 caracteres depois de "v=" ou de "youtu.be/")
-           ex.: https://www.youtube.com/watch?v=pTyVDap5HaI  →  yt:'pTyVDap5HaI'
-     mp4 : link direto de um arquivo .mp4/.webm (ou base64 "data:video/mp4;base64,...")
-           Usa a tag <video autoplay loop muted playsinline>, a mais leve no celular.
-
-   Sem preencher nada, o cartão mostra um atalho "Buscar no YouTube" para o exercício.
-   Dica: dá para colar o link direto no app (botão "Trocar vídeo" na tela cheia
-   ou "Colar link" no cartão); fica salvo no aparelho sem editar este arquivo.
-
-   OBS.: vídeos do YouTube são embutidos via <iframe> (o YouTube não entrega .mp4).
-   Funcionam melhor com o arquivo aberto por http(s) (GitHub Pages, Netlify, Vercel...)
-   e não por "file://". Se o dono do vídeo bloquear a incorporação, use "▶ YouTube".
-   ===================================================================== */
-const VIDEOS = {
-  // ---- Treino 1 ----
-  'puxada-aberta':      { yt:'', mp4:'' },  // Puxada Polia Barra Frente Aberta
-  'remada-maquina':     { yt:'', mp4:'' },  // Remada Máquina Aberta
-  'crucifixo-inv-maq':  { yt:'', mp4:'' },  // Crucifixo Inverso Máquina
-  'supino-maquina':     { yt:'', mp4:'' },  // Supino Máquina
-  'elevacao-lateral':   { yt:'', mp4:'' },  // Elevação Lateral com Halter em Pé
-  'rosca-martelo':      { yt:'pTyVDap5HaI', mp4:'' },  // Rosca Martelo (vídeo "Treino Mestre", conferir se é o que você quer)
-  'triceps-corda':      { yt:'', mp4:'' },  // Tríceps Polia Corda
-  'abdominal-maquina':  { yt:'', mp4:'' },  // Abdominal Máquina (Treinos 1 e 3)
-  'cardio-bike':        { yt:'', mp4:'' },  // Cardio - Bike (Treinos 1 e 3)
-  // ---- Treino 2 ----
-  'agachamento-hack':   { yt:'', mp4:'' },  // Agachamento Hack
-  'cadeira-extensora':  { yt:'', mp4:'' },  // Cadeira Extensora
-  'stiff-halter':       { yt:'CXtpqLjmdM8', mp4:'' },  // Stiff (vídeo do artigo da Buscapé, conferir se é com halter)
-  'pelvica-articulada': { yt:'', mp4:'' },  // Elevação Pélvica Articulada
-  'cadeira-adutora':    { yt:'', mp4:'' },  // Cadeira Adutora
-  'panturrilha-em-pe':  { yt:'', mp4:'' },  // Panturrilha em Pé
-  // ---- Treino 3 ----
-  'puxada-triangulo':   { yt:'', mp4:'' },  // Puxada Polia Triângulo
-  'peck-deck':          { yt:'', mp4:'' },  // Peck Deck
-  'supino-inclinado':   { yt:'', mp4:'' },  // Supino Inclinado Articulado
-  'desenvolvimento':    { yt:'', mp4:'' },  // Desenvolvimento com Halter
-  'rosca-barra-w':      { yt:'', mp4:'' },  // Rosca Direta com Barra W
-  'triceps-barra-reta': { yt:'', mp4:'' },  // Tríceps Polia Barra Reta
-  // ---- Treino 4 ----
-  'remada-curvada':     { yt:'', mp4:'' },  // Remada Curvada com Halteres
-  'passada':            { yt:'', mp4:'' },  // Passada
-  'crucifixo-inv-halter':{ yt:'', mp4:'' }, // Crucifixo Inverso com Halter
-  'rosca-concentrada':  { yt:'', mp4:'' },  // Rosca Concentrada
-  'remada-unilateral':  { yt:'', mp4:'' },  // Remada Unilateral com Halter
-  'agachamento-frontal':{ yt:'', mp4:'' }   // Agachamento Frontal com Halter
+const DEFAULT_VIDEOS = {
+  'puxada-aberta':      { yt:'', mp4:'' },
+  'remada-maquina':     { yt:'', mp4:'' },
+  'crucifixo-inv-maq':  { yt:'', mp4:'' },
+  'supino-maquina':     { yt:'', mp4:'' },
+  'elevacao-lateral':   { yt:'', mp4:'' },
+  'rosca-martelo':      { yt:'pTyVDap5HaI', mp4:'' },
+  'triceps-corda':      { yt:'', mp4:'' },
+  'abdominal-maquina':  { yt:'', mp4:'' },
+  'cardio-bike':        { yt:'', mp4:'' },
+  'agachamento-hack':   { yt:'', mp4:'' },
+  'cadeira-extensora':  { yt:'', mp4:'' },
+  'stiff-halter':       { yt:'CXtpqLjmdM8', mp4:'' },
+  'pelvica-articulada': { yt:'', mp4:'' },
+  'cadeira-adutora':    { yt:'', mp4:'' },
+  'panturrilha-em-pe':  { yt:'', mp4:'' },
+  'puxada-triangulo':   { yt:'', mp4:'' },
+  'peck-deck':          { yt:'', mp4:'' },
+  'supino-inclinado':   { yt:'', mp4:'' },
+  'desenvolvimento':    { yt:'', mp4:'' },
+  'rosca-barra-w':      { yt:'', mp4:'' },
+  'triceps-barra-reta': { yt:'', mp4:'' },
+  'remada-curvada':     { yt:'', mp4:'' },
+  'passada':            { yt:'', mp4:'' },
+  'crucifixo-inv-halter':{ yt:'', mp4:'' },
+  'rosca-concentrada':  { yt:'', mp4:'' },
+  'remada-unilateral':  { yt:'', mp4:'' },
+  'agachamento-frontal':{ yt:'', mp4:'' }
 };
 
-/* =====================================================================
-   2) TREINOS  (divisões, exercícios, séries, reps, carga inicial, dica)
-   Campos do exercício: id, v (chave em VIDEOS), nome, musculo, series, reps,
-   kg (carga inicial; null = sem carga definida), cue (dica), tipo:'cardio' (opcional)
-   Em tempo de execução cada exercício ganha também videoSrc (mp4) e youtubeId.
-   ===================================================================== */
-const TREINOS = [
+const DEFAULT_TREINOS = [
   { id:'1', nome:'Treino 1', desc:'Superiores + abdômen', cor:'#3b82f6', ink:'#ffffff', ex:[
     { id:'t1-puxada', v:'puxada-aberta', nome:'Puxada Polia Barra Frente Aberta', musculo:'Costas', series:2, reps:'10', kg:50,
       cue:'Peito aberto, puxe a barra até o queixo levando os cotovelos para baixo; sem balançar o tronco.' },
@@ -352,40 +411,44 @@ const TREINOS = [
   ]}
 ];
 
-/* =====================================================================
-   3) CÓDIGO DO APP
-   ===================================================================== */
 const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad = n => String(n).padStart(2,'0');
 const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const todayKey = () => dateKey(new Date());
+const clone = o => JSON.parse(JSON.stringify(o));
 
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
 
-/* ---- estado salvo ---- */
-const loads     = LS.get('gymapp.loads', {});        // { exId: "50" }
-const overrides = LS.get('gymapp.videos', {});       // { chaveVideo: {yt,mp4} } colados pelo usuário
-const doneLog   = LS.get('gymapp.done', {});         // { 'AAAA-MM-DD': ['1','3'] }
+let TREINOS     = LS.get('gymapp.treinos', null) || clone(DEFAULT_TREINOS);
+const loads     = LS.get('gymapp.loads', {});
+const overrides = LS.get('gymapp.videos', {});
+const doneLog   = LS.get('gymapp.done', {});
 let setsState   = LS.get('gymapp.sets', { date:'', data:{} });
-if (setsState.date !== todayKey()) setsState = { date: todayKey(), data:{} };  // séries zeram todo dia
+if (setsState.date !== todayKey()) setsState = { date: todayKey(), data:{} };
 let restDefault = LS.get('gymapp.rest', 60);
 let current     = LS.get('gymapp.current', '1');
+let editMode    = false;
 
-/* ---- índice + campos de vídeo resolvidos ---- */
-const ALL = {};
-TREINOS.forEach(t => t.ex.forEach(ex => {
-  const base = VIDEOS[ex.v] || {};
-  ex.youtubeId = base.yt  || '';
-  ex.videoSrc  = base.mp4 || '';
-  ALL[ex.id] = { ex, t };
-}));
+let ALL = {};
+function rebuildIndex(){
+  ALL = {};
+  TREINOS.forEach(t => t.ex.forEach(ex => {
+    const base = DEFAULT_VIDEOS[ex.v] || {};
+    ex.youtubeId = base.yt  || '';
+    ex.videoSrc  = base.mp4 || '';
+    ALL[ex.id] = { ex, t };
+  }));
+}
+rebuildIndex();
+
 if (!TREINOS.some(t => t.id === current)) current = TREINOS[0].id;
 const treino = () => TREINOS.find(t => t.id === current);
+const saveTreinos = () => { LS.set('gymapp.treinos', TREINOS); rebuildIndex(); };
 
 function videoInfo(ex){
   const o = overrides[ex.v];
@@ -394,7 +457,6 @@ function videoInfo(ex){
 }
 const ytSearch = ex => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.nome + ' execução correta');
 
-/* ---------- mídia ---------- */
 const PH_SVG = `<svg viewBox="0 0 84 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 20h68M16 8v24M24 12v16M60 12v16M68 8v24"/></svg>`;
 
 function ytSrc(id, full){
@@ -413,7 +475,7 @@ function mediaHTML(ex, full){
 }
 function mountMedia(box){
   const slot = $('.slot', box);
-  if (slot.dataset.on) return;
+  if (slot.dataset.on || !ALL[box.dataset.ex]) return;
   slot.innerHTML = mediaHTML(ALL[box.dataset.ex].ex, false);
   slot.dataset.on = '1';
 }
@@ -423,7 +485,6 @@ function unmountMedia(box){
   slot.innerHTML = '';
   delete slot.dataset.on;
 }
-/* monta só os vídeos perto da tela (poupa bateria e dados) */
 const io = ('IntersectionObserver' in window)
   ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mountMedia(e.target) : unmountMedia(e.target)), { rootMargin:'320px 0px' })
   : null;
@@ -432,7 +493,6 @@ function observeAll(){
 }
 function unmountAll(){ $$('.media').forEach(unmountMedia); }
 
-/* ---------- séries ---------- */
 function getSets(ex){
   let a = setsState.data[ex.id];
   if (!Array.isArray(a) || a.length !== ex.series) a = Array.from({length:ex.series}, () => false);
@@ -444,7 +504,6 @@ function counts(t){
   return { done, total, pct: total ? Math.round(done/total*100) : 0 };
 }
 
-/* ---------- render ---------- */
 function renderBarbell(){
   const plates = TREINOS.map((t,i) => `<rect x="${6+i*5}" y="${4+i*1.5}" width="4" height="${26-i*3}" rx="1.5" fill="${t.cor}"/>`).join('');
   const plates2 = TREINOS.map((t,i) => `<rect x="${82-i*5-4}" y="${4+i*1.5}" width="4" height="${26-i*3}" rx="1.5" fill="${t.cor}"/>`).join('');
@@ -452,7 +511,7 @@ function renderBarbell(){
 }
 function renderWeek(){
   const now = new Date();
-  const dow = (now.getDay() + 6) % 7;                     // segunda = 0
+  const dow = (now.getDay() + 6) % 7;
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
   const names = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
   $('#week').innerHTML = names.map((n,i) => {
@@ -472,7 +531,7 @@ function cardHTML(ex, i, t){
   const sets = getSets(ex);
   const cardio = ex.tipo === 'cardio';
   const setsHTML = cardio
-    ? `<button class="setbtn wide ${sets[0]?'on':''}" data-set="0">${sets[0] ? '✓ FEITO' : 'CONCLUIR ' + ex.min + ' MIN'}</button>`
+    ? `<button class="setbtn wide ${sets[0]?'on':''}" data-set="0">${sets[0] ? '✓ FEITO' : 'CONCLUIR ' + (ex.min || ex.reps)}</button>`
     : sets.map((on,k) => `<button class="setbtn ${on?'on':''}" data-set="${k}" aria-label="Série ${k+1}">${on ? '✓' : k+1}</button>`).join('');
   const loadHTML = cardio ? '' : `
     <div class="load">
@@ -480,6 +539,13 @@ function cardHTML(ex, i, t){
       <div class="plate"><input class="loadin" inputmode="decimal" autocomplete="off" placeholder="—" value="${esc(loads[ex.id] ?? (ex.kg ?? ''))}" aria-label="Carga em kg"><small>KG</small></div>
       <button class="step" data-step="1" aria-label="mais 1 kg">+</button>
     </div>`;
+  const editControls = editMode ? `
+    <div class="edit-bar">
+      <button class="mini" data-act="edit">✎ Editar</button>
+      <button class="mini icon" data-act="up" ${i === 0 ? 'disabled' : ''} aria-label="Subir">↑</button>
+      <button class="mini icon" data-act="down" ${i === t.ex.length - 1 ? 'disabled' : ''} aria-label="Descer">↓</button>
+      <button class="mini icon del" data-act="del" aria-label="Excluir">🗑</button>
+    </div>` : '';
   return `
   <article class="board ${sets.every(Boolean)?'done':''}" id="card-${ex.id}" data-ex="${ex.id}">
     <div class="media" data-ex="${ex.id}">
@@ -490,8 +556,9 @@ function cardHTML(ex, i, t){
     <div class="body">
       <div class="head"><h3>${esc(ex.nome)}</h3><span class="muscle">${esc(ex.musculo)}</span></div>
       <div class="meta"><b>${cardio ? esc(ex.reps) : ex.series + '×' + esc(ex.reps)}</b><span>${cardio ? 'cardio' : 'séries × repetições'}</span></div>
-      <p class="cue">${esc(ex.cue)}</p>
+      ${ex.cue ? `<p class="cue">${esc(ex.cue)}</p>` : ''}
       <div class="row"><div class="sets">${setsHTML}</div>${loadHTML}</div>
+      ${editControls}
     </div>
   </article>`;
 }
@@ -502,6 +569,11 @@ function renderList(){
   $('meta[name=theme-color]').content = '#0d0e11';
   $('#tNome').innerHTML = `Treino <em>${t.id}</em>`;
   $('#tDesc').textContent = `${t.desc} · ${t.ex.length} exercícios`;
+  $('#editBanner').hidden = !editMode;
+  $('#addExBtn').hidden = !editMode;
+  $('#restoreDefaultBtn').hidden = !editMode;
+  $('#editToggleTop').textContent = editMode ? '✓ Concluir' : '✎ Editar';
+  $('#editToggleBtn').textContent = editMode ? '✓ Concluir edição' : '✎ Editar treinos';
   unmountAll();
   $('#list').innerHTML = t.ex.map((ex,i) => cardHTML(ex,i,t)).join('');
   observeAll();
@@ -514,7 +586,7 @@ function updateCard(exId){
   const cardio = ex.tipo === 'cardio';
   $$('.setbtn', card).forEach((b,k) => {
     b.classList.toggle('on', !!sets[k]);
-    b.textContent = cardio ? (sets[k] ? '✓ FEITO' : 'CONCLUIR ' + ex.min + ' MIN') : (sets[k] ? '✓' : k+1);
+    b.textContent = cardio ? (sets[k] ? '✓ FEITO' : 'CONCLUIR ' + (ex.min || ex.reps)) : (sets[k] ? '✓' : k+1);
   });
   card.classList.toggle('done', sets.every(Boolean));
 }
@@ -545,7 +617,6 @@ function toggleSet(exId, i){
   else if (a[i]) hideRest();
 }
 
-/* ---------- carga (kg) ---------- */
 function saveLoad(exId, v){
   v = String(v).replace(',', '.').replace(/[^0-9.]/g, '');
   if (v === '') delete loads[exId]; else loads[exId] = v;
@@ -556,6 +627,121 @@ function stepLoad(card, d){
   const cur = parseFloat(String(inp.value).replace(',', '.')) || 0;
   const nv = Math.max(0, Math.round((cur + d) * 2) / 2);
   inp.value = nv; saveLoad(card.dataset.ex, nv);
+}
+
+/* ---------- Modo de Edição ---------- */
+let editingExId = null;
+
+function setEditMode(on){
+  editMode = on;
+  renderList();
+}
+
+function openEditModal(exId){
+  editingExId = exId || null;
+  const ex = exId ? ALL[exId].ex : null;
+  $('#modalTitle').textContent = ex ? 'Editar exercício' : 'Novo exercício';
+  $('#edNome').value = ex ? ex.nome : '';
+  $('#edMusculo').value = ex ? ex.musculo : '';
+  $('#edTipo').value = (ex && ex.tipo === 'cardio') ? 'cardio' : 'forca';
+  $('#edSeries').value = ex ? ex.series : 3;
+  $('#edReps').value = ex ? ex.reps : '10';
+  $('#edKg').value = ex ? (loads[ex.id] ?? (ex.kg ?? '')) : '';
+  const vid = ex ? videoInfo(ex) : { yt:'', mp4:'' };
+  $('#edVideo').value = vid.yt ? 'https://youtu.be/' + vid.yt : (vid.mp4 || '');
+  $('#edCue').value = ex ? (ex.cue || '') : '';
+  $('#editModal').hidden = false;
+}
+function closeEditModal(){
+  $('#editModal').hidden = true;
+  editingExId = null;
+}
+
+$('#editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = treino();
+  const nome = $('#edNome').value.trim();
+  const musculo = $('#edMusculo').value.trim();
+  const tipo = $('#edTipo').value;
+  const series = Math.max(1, Math.min(12, parseInt($('#edSeries').value, 10) || 1));
+  const reps = $('#edReps').value.trim() || '10';
+  const kgRaw = $('#edKg').value.trim().replace(',', '.');
+  const kg = kgRaw === '' ? null : (parseFloat(kgRaw) || null);
+  const cue = $('#edCue').value.trim();
+  const videoRaw = $('#edVideo').value.trim();
+
+  if (!nome || !musculo) return;
+
+  let targetEx;
+  if (editingExId && ALL[editingExId]){
+    targetEx = ALL[editingExId].ex;
+    targetEx.nome = nome;
+    targetEx.musculo = musculo;
+    targetEx.series = tipo === 'cardio' ? 1 : series;
+    targetEx.reps = reps;
+    targetEx.kg = tipo === 'cardio' ? null : kg;
+    targetEx.cue = cue;
+    if (tipo === 'cardio'){ targetEx.tipo = 'cardio'; targetEx.min = parseInt(reps, 10) || 10; }
+    else { delete targetEx.tipo; delete targetEx.min; }
+  } else {
+    const newId = 'custom-' + Date.now();
+    targetEx = {
+      id: newId,
+      v: newId,
+      nome,
+      musculo,
+      series: tipo === 'cardio' ? 1 : series,
+      reps,
+      kg: tipo === 'cardio' ? null : kg,
+      cue
+    };
+    if (tipo === 'cardio'){ targetEx.tipo = 'cardio'; targetEx.min = parseInt(reps, 10) || 10; }
+    t.ex.push(targetEx);
+  }
+
+  if (kg !== null && tipo !== 'cardio') loads[targetEx.id] = String(kg);
+  else delete loads[targetEx.id];
+  LS.set('gymapp.loads', loads);
+
+  if (videoRaw){
+    const parsed = parseVideo(videoRaw);
+    if (parsed) overrides[targetEx.v] = parsed;
+    else toast('Link de vídeo inválido, demais dados salvos');
+  } else {
+    delete overrides[targetEx.v];
+  }
+  LS.set('gymapp.videos', overrides);
+
+  saveTreinos();
+  closeEditModal();
+  renderTabs();
+  renderList();
+  toast(editingExId ? 'Exercício atualizado!' : 'Exercício adicionado!');
+});
+
+function moveEx(exId, dir){
+  const t = treino();
+  const idx = t.ex.findIndex(x => x.id === exId);
+  const next = idx + dir;
+  if (idx < 0 || next < 0 || next >= t.ex.length) return;
+  const [item] = t.ex.splice(idx, 1);
+  t.ex.splice(next, 0, item);
+  saveTreinos();
+  renderList();
+}
+
+function deleteEx(exId){
+  const t = treino();
+  const ex = t.ex.find(x => x.id === exId);
+  if (!ex) return;
+  if (!confirm(`Excluir "${ex.nome}" do ${t.nome}?`)) return;
+  t.ex = t.ex.filter(x => x.id !== exId);
+  delete setsState.data[exId];
+  LS.set('gymapp.sets', setsState);
+  saveTreinos();
+  renderTabs();
+  renderList();
+  toast('Exercício removido');
 }
 
 /* ---------- cronômetro de descanso ---------- */
@@ -600,11 +786,9 @@ function beep(){
   if (navigator.vibrate) navigator.vibrate([250,100,250]);
 }
 
-/* ---------- toast ---------- */
 let toastT;
 function toast(msg){ const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2800); }
 
-/* ---------- colar link de vídeo ---------- */
 function parseVideo(s){
   s = (s || '').trim();
   if (!s) return {};
@@ -626,11 +810,10 @@ function promptLink(key){
   toast(p.yt || p.mp4 ? 'Vídeo salvo neste aparelho' : 'Vídeo restaurado');
 }
 
-/* ---------- tela cheia (.full) ---------- */
 let fullEx = null, fullPaused = false;
 function openFull(exId){
   const { ex } = ALL[exId]; fullEx = ex; fullPaused = false;
-  unmountAll();                                         // só o vídeo da tela cheia toca
+  unmountAll();
   $('#fTitle').textContent = ex.nome;
   $('#fCue').textContent = ex.cue;
   $('#fSlot').innerHTML = mediaHTML(ex, true);
@@ -643,7 +826,7 @@ function openFull(exId){
 function closeFull(){
   $('#full').hidden = true; $('#fSlot').innerHTML = ''; fullEx = null;
   document.body.style.overflow = '';
-  observeAll();                                          // religa os vídeos dos cartões visíveis
+  observeAll();
 }
 function toggleFullPause(){
   const v = $('#fSlot video'), f = $('#fSlot iframe');
@@ -653,7 +836,6 @@ function toggleFullPause(){
   $('#fPause').textContent = fullPaused ? '▶ Reproduzir' : '⏸ Pausar';
 }
 
-/* ---------- eventos ---------- */
 document.addEventListener('pointerdown', unlockAudio, { once:true });
 
 $('#tabs').addEventListener('click', e => {
@@ -664,13 +846,40 @@ $('#tabs').addEventListener('click', e => {
 });
 $('#list').addEventListener('click', e => {
   const card = e.target.closest('.board'); if (!card) return;
-  const sb = e.target.closest('[data-set]');   if (sb){ toggleSet(card.dataset.ex, +sb.dataset.set); return; }
+  const exId = card.dataset.ex;
+  const sb = e.target.closest('[data-set]');   if (sb){ toggleSet(exId, +sb.dataset.set); return; }
   const st = e.target.closest('[data-step]');  if (st){ stepLoad(card, +st.dataset.step); return; }
-  const ln = e.target.closest('[data-act=link]'); if (ln){ promptLink(ln.dataset.v); return; }
-  if (e.target.closest('[data-act=full]')) openFull(card.dataset.ex);
+  const actEl = e.target.closest('[data-act]');
+  if (actEl){
+    const act = actEl.dataset.act;
+    if (act === 'link'){ promptLink(actEl.dataset.v); return; }
+    if (act === 'full'){ openFull(exId); return; }
+    if (act === 'edit'){ openEditModal(exId); return; }
+    if (act === 'up'){ moveEx(exId, -1); return; }
+    if (act === 'down'){ moveEx(exId, 1); return; }
+    if (act === 'del'){ deleteEx(exId); return; }
+  }
 });
 $('#list').addEventListener('input', e => { if (e.target.classList.contains('loadin')) saveLoad(e.target.closest('.board').dataset.ex, e.target.value); });
 $('#list').addEventListener('focusin', e => { if (e.target.classList.contains('loadin')) e.target.select(); });
+
+$('#editToggleTop').onclick = () => setEditMode(!editMode);
+$('#editToggleBtn').onclick = () => setEditMode(!editMode);
+$('#editDoneTop').onclick   = () => setEditMode(false);
+$('#addExBtn').onclick      = () => openEditModal(null);
+$('#modalClose').onclick    = closeEditModal;
+$('#modalCancel').onclick   = closeEditModal;
+$('#editModal').addEventListener('click', e => { if (e.target === $('#editModal')) closeEditModal(); });
+
+$('#restoreDefaultBtn').onclick = () => {
+  if (!confirm('Restaurar todos os 4 treinos para a lista original? Suas edições personalizadas serão apagadas.')) return;
+  TREINOS = clone(DEFAULT_TREINOS);
+  localStorage.removeItem('gymapp.treinos');
+  rebuildIndex();
+  renderTabs();
+  renderList();
+  toast('Treinos restaurados ao padrão');
+};
 
 $('#restMinus').onclick = () => adjustRest(-15);
 $('#restPlus').onclick  = () => adjustRest(15);
@@ -691,9 +900,13 @@ $('#resetBtn').onclick = () => {
 $('#fClose').onclick = closeFull;
 $('#fPause').onclick = toggleFullPause;
 $('#fLink').onclick  = () => { if (fullEx) promptLink(fullEx.v); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#full').hidden) closeFull(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!$('#editModal').hidden) closeEditModal();
+    else if (!$('#full').hidden) closeFull();
+  }
+});
 
-/* ---------- início ---------- */
 $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
 $('#rdVal').textContent = restDefault + 's';
 renderBarbell(); renderWeek(); renderTabs(); renderList();
